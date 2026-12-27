@@ -144,6 +144,7 @@ echo "-> minikube"
 cd /tmp
 curl -LO https://github.com/kubernetes/minikube/releases/latest/download/minikube-linux-amd64
 install minikube-linux-amd64 /usr/local/bin/minikube && rm -f minikube-linux-amd64
+dnf install kubectl -y
 cd -
 
 echo "-> yum update -y"
