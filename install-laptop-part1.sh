@@ -109,6 +109,8 @@ echo "-> mkdir /clone"
 mkdir /clone
 echo "-> chmod a+rwx /clone"
 chmod a+rwx /clone
+echo "-> chown -R frederique:frederique /clone"
+chown -R frederique:frederique /clone"
 
 echo "-> Slack"
 flatpak install flathub com.slack.Slack -y
