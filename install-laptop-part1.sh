@@ -46,8 +46,8 @@ echo "-> dnf install dbus-x11 terminator libreoffice libreoffice-langpack-nl sna
 dnf install dbus-x11 terminator libreoffice libreoffice-langpack-nl snapd timeshift gnome-tweaks git gh awscli2 fedora-workstation-repositories cups quentier -y
 echo "-> dnf group install --with-optional virtualization -y"
 dnf group install --with-optional virtualization -y
-echo "-> dnf config-manager --set-enabled google-chrome"
-dnf config-manager --set-enabled google-chrome 
+echo "-> dnf config-manager enable google-chrome"
+dnf config-manager enable google-chrome 
 echo "-> dnf install google-chrome-stable -y"
 dnf install google-chrome-stable -y
 
@@ -79,7 +79,7 @@ echo "192.168.68.70 nas" >> /etc/hosts
 echo "192.168.68.66 gebruiker-pc" >> /etc/hosts
 
 echo "-> NAS"
-mkdir /mnt/nas
+mkdir -p /mnt/nas
 
 SCRIPTFILE="/root/backup.sh"
 echo '#!/bin/bash' > ${SCRIPTFILE}
@@ -105,12 +105,12 @@ systemctl enable --now cups
 
 echo "-> systemctl enable --now libvirtd"
 systemctl enable --now libvirtd
-echo "-> mkdir /clone"
-mkdir /clone
+echo "-> mkdir -p /clone"
+mkdir -p /clone
 echo "-> chmod a+rwx /clone"
 chmod a+rwx /clone
 echo "-> chown -R frederique:frederique /clone"
-chown -R frederique:frederique /clone"
+chown -R frederique:frederique /clone
 
 echo "-> Slack"
 flatpak install flathub com.slack.Slack -y
@@ -167,6 +167,6 @@ echo "==="
 curl https://raw.githubusercontent.com/FrederiqueRetsema/laptop-fedora/main/install-laptop-part2.sh > $SECOND_PART
 
 read a
-echo "-> systemctl isolate graphical.target"
-systemctl isolate graphical.target
+#echo "-> systemctl isolate graphical.target"
+#systemctl isolate graphical.target
 
