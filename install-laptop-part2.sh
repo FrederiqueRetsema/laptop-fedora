@@ -26,6 +26,7 @@ sudo chmod a+rw /usr/wallpapers
 aws s3 cp s3://frpublic2/persoonlijk/wallpapers.zip /usr/wallpapers/wallpapers.zip --profile fra-frlink
 cd /usr/wallpapers
 unzip wallpapers.zip
+find . -type d | tail -1 | awk '{print "cp \""$0"\"/* ."}'|bash
 cp /clone/laptop-fedora/change-wallpaper.sh .
 chmod a+x change-wallpaper.sh
 echo "/usr/wallpapers/change-wallpaper.sh&" | tee -a ~frederique/.bash_profile
