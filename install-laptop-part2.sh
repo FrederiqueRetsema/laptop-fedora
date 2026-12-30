@@ -32,6 +32,22 @@ cp /clone/laptop-fedora/change-wallpaper.sh .
 chmod a+x change-wallpaper.sh
 echo "/usr/wallpapers/change-wallpaper.sh&" | tee -a ~frederique/.bash_profile
 
+echo "-> Install kiro-cli"
+curl -fsSL https://cli.kiro.dev/install | bash
+
+echo "-> Install kiro crew"
+curl -fsSL https://download.crew.kiro.dev/cli.sh | sh
+
+echo "-> Install kiro IDE"
+KIRO_URL=$(curl -fsSL https://prod.download.desktop.kiro.dev/stable/metadata-linux-x64-stable.json | jq -r '.releases[].updateTo.url | select(endswith(".tar.gz"))' | head -1)
+curl -fL -o /tmp/kiro.tar.gz "$KIRO_URL"
+mkdir -p ~/.local/share/kiro ~/.local/bin
+tar -xf /tmp/kiro.tar.gz -C ~/.local/share/kiro --strip-components=1
+rm /tmp/kiro.tar.gz
+ln -sf ~/.local/share/kiro/kiro ~/.local/bin/kiro
+
+
+
 echo 'Manual steps:'
 echo '- WiFi settings > Gear icon > IPv4 > DNS 8.8.8.8 8.8.4.4 1.1.1.1'
 echo '- Tweaks > Mouse and Touchpad > Area'
